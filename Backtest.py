@@ -1,3 +1,4 @@
+# Updated with out of sample test results
 import pandas as pd
 import numpy as np
 import yfinance as yf
@@ -9,7 +10,7 @@ df['Ticker'] = df['Symbol'] + '.NS'
 tickers = df['Ticker'].tolist()
 
 # Define backtest period
-start_date = '2020-01-01'
+start_date = '2021-01-01'
 end_date = '2025-05-01'
 
 # Download all price data upfront for the full period
@@ -36,6 +37,8 @@ dates_used = []
 print(f"Running backtest across {len(monthly_dates)} monthly periods...")
 # Backtest loop
 for i in range(len(monthly_dates) - 1):
+    if monthly_dates[i] < pd.Timestamp('2023-01-01'):
+        continue
     start = monthly_dates[i]
     end = monthly_dates[i + 1]
     
